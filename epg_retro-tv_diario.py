@@ -3,7 +3,7 @@ import requests
 from datetime import datetime, timedelta, timezone
 import xml.etree.ElementTree as ET
 
-API_URL = "https://retrotv.live"
+API_URL = "https://retrotv.live/wp-json/infinity/v1/schedule"
 CHANNEL_ID = "RetroTV.cr"
 CHANNEL_NAME = "Retro TV Costa Rica"
 OUTPUT_FILE = "retrotv_epg.xml"
@@ -58,7 +58,7 @@ def generar_epg():
             if dt_fin <= dt_inicio:
                 dt_fin += timedelta(days=1)
 
-            # Limpiar caracteres HTML (ej. &#038; -> &)
+            # Limpiar caracteres HTML
             titulo = html.unescape(item.get("title", "Sin título")).strip()
             descripcion = html.unescape(item.get("description", "")).strip()
             imagen = item.get("image_url", "").strip()
@@ -90,3 +90,4 @@ def generar_epg():
 
 if __name__ == "__main__":
     generar_epg()
+
